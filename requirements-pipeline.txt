@@ -1,0 +1,5 @@
+# Python packages for the full calculation. BlackHawk, DarkHistory, CLASS and planck-lite-py are installed separately.
+-r requirements.txt
+numpy>=2.0
+cobaya==3.6.2
+classy==3.4.5.0

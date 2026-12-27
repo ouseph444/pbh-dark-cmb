@@ -1,0 +1,5 @@
+# Enough to read the tables, to fit the correction factor and to redraw all figures
+numpy
+scipy
+pandas
+matplotlib

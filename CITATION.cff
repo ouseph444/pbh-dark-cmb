@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper and the public codes listed in the README."
+title: "pbh-dark-cmb: CMB limits on evaporating primordial black holes with dark-sector emission"
+type: software
+authors:
+  - family-names: "Ouseph"
+    given-names: "C. J."
+    orcid: "https://orcid.org/0000-0001-8410-0911"
+    affiliation: "Department of Physics, National Tsing Hua University, Hsinchu 30013, Taiwan"
+repository-code: "https://github.com/ouseph444/pbh-dark-cmb"
+license: MIT
+keywords:
+  - primordial black holes
+  - Hawking radiation
+  - cosmic microwave background
+  - dark sector
+  - dark photon
+preferred-citation:
+  type: article
+  title: "CMB limits on evaporating primordial black holes with dark-sector emission"
+  authors:
+    - family-names: "Ouseph"
+      given-names: "C. J."
+      orcid: "https://orcid.org/0000-0001-8410-0911"
+  year: 2026
+  notes: "arXiv number to be added"
