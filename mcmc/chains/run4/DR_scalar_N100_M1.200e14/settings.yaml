@@ -1,0 +1,245 @@
+theory:
+  pbh_classy.PBHClassy:
+    path: null
+    speed: 0.2
+    stop_at_error: false
+    extra_args:
+      DM_decay_Gamma: 1.0e-30
+      f_eff_type: from_file
+      f_eff_file: /external/heating/pbhrecast_v8/feff_mcmc4_DR_scalar_N100_M1.200e14.dat
+      chi_type: from_z_file
+      chi_file: /external/heating/pbhrecast_v8/chi_mcmc4_DR_scalar_N100_M1.200e14.dat
+      N_ur: 2.0308
+      N_ncdm: 1
+      m_ncdm: 0.06
+      T_ncdm: 0.71611
+      T_cmb: 2.7255
+    ignore_obsolete: false
+    renames:
+      As: A_s
+      ns: n_s
+      nrun: alpha_s
+      nrunrun: beta_s
+      nt: n_t
+      ntrun: alpha_t
+      rdrag: rs_drag
+      omegak: Omega_k
+      omegal: Omega_Lambda
+      w: w0_fld
+      wa: wa_fld
+      omegabh2: omega_b
+      omegab: Omega_b
+      omegach2: omega_cdm
+      omegac: Omega_cdm
+      omegam: Omega_m
+      omegan: Omega_nu
+      tau: tau_reio
+      zrei: z_reio
+      deltazrei: reionization_width
+      helium_redshift: helium_fullreio_redshift
+      helium_delta_redshift: helium_fullreio_width
+      yhe: YHe
+      yheused: YHe
+    version: v3.4.5
+    python_path: /opt/pbh_recast
+    input_params:
+    - omega_b
+    - omega_cdm
+    - n_s
+    - z_reio
+    - A_s
+    - h
+    - DM_decay_fraction
+    output_params:
+    - tau_reio
+likelihood:
+  planck_2018_lowl.TT:
+    lmin: 2
+    lmax: 29
+    type: CMB
+    aliases:
+    - lowT
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+  planck_2018_lowl.EE:
+    type: CMB
+    aliases:
+    - lowE
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+  planck_2018_highl_plik.TTTEEE_lite_native:
+    path: null
+    dataset_file: plik_lite_v22.dataset
+    dataset_params:
+      use_cl: tt te ee
+    aliases:
+    - plikHM_TTTEEE
+    speed: 200
+    type: CMB
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+  planck_2018_lensing.native:
+    path: null
+    dataset_file: lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8.dataset
+    dataset_params: null
+    l_max: null
+    aliases:
+    - lensing
+    speed: 50
+    type: CMB
+    map_separator: x
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+params:
+  omega_b:
+    prior:
+      min: 0.018
+      max: 0.027
+    ref: 0.02216284624725239
+    proposal: 0.00014837968463670385
+    latex: \Omega_b h^2
+    renames:
+    - omegabh2
+  omega_cdm:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref: 0.12206313830044672
+    proposal: 0.0013468320394945073
+    latex: \Omega_c h^2
+    renames:
+    - omegach2
+  h100:
+    prior:
+      min: 55.0
+      max: 80.0
+    ref: 66.55833041101867
+    proposal: 0.6009262236992928
+    latex: H_0
+    drop: true
+  logA:
+    prior:
+      min: 2.6
+      max: 3.5
+    ref: 3.023053213672599
+    proposal: 0.014046374612049816
+    latex: \ln(10^{10}A_s)
+    drop: true
+  n_s:
+    prior:
+      min: 0.85
+      max: 1.08
+    ref: 0.9623551472538519
+    proposal: 0.004280359567126449
+    latex: n_s
+    renames:
+    - ns
+  z_reio:
+    prior:
+      min: 4.0
+      max: 14.0
+    ref: 4.615548875447832
+    proposal: 0.8695113010531891
+    latex: z_\mathrm{reio}
+    renames:
+    - zrei
+  fs:
+    prior:
+      min: 0.0
+      max: 20.0
+    ref: 0.9636525633988706
+    proposal: 0.6168331789000729
+    drop: true
+    latex: f_\mathrm{PBH}/s
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+    derived: true
+    renames:
+    - As
+  h:
+    value: 'lambda h100: h100/100'
+    derived: true
+  DM_decay_fraction:
+    value: 'lambda fs: 2.2674155251101526e-09*fs'
+    derived: true
+  tau_reio:
+    latex: \tau
+    derived: true
+    renames:
+    - tau
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1
+      scale: 0.002
+    proposal: 0.0005
+    latex: y_\mathrm{cal}
+    renames: calPlanck
+  chi2__CMB:
+    latex: \chi^2_\mathrm{CMB}
+    derived: true
+sampler:
+  mcmc:
+    sampler_type: mcmc
+    supports_periodic_params: true
+    burn_in: 0
+    max_tries: 100d
+    covmat: /opt/pbh_recast/mcmc4/DR_scalar_N100_M1.200e14/start.covmat
+    covmat_params: null
+    proposal_scale: 2.4
+    output_every: 60s
+    learn_every: 40d
+    temperature: 1
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 2.0
+    learn_proposal_Rminus1_max_early: 30.0
+    learn_proposal_Rminus1_min: 0.0
+    max_samples: .inf
+    Rminus1_stop: 0.005
+    Rminus1_cl_stop: 0.05
+    Rminus1_cl_level: 0.95
+    Rminus1_single_split: 4
+    measure_speeds: false
+    oversample_power: 0.4
+    oversample_thin: true
+    drag: false
+    blocking:
+    - - 1
+      - - omega_b
+        - omega_cdm
+        - h100
+        - logA
+        - n_s
+        - z_reio
+        - fs
+    - - 1
+      - - A_planck
+    callback_function: null
+    callback_every: null
+    seed: null
+    check_every: null
+    oversample: null
+    drag_limits: null
+    fallback_covmat_scale: 4
+    version: 3.6.2
+packages_path: /opt/pbh_recast/cobaya_packages
+output: c0
+version: 3.6.2
