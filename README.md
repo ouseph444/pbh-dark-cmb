@@ -7,6 +7,10 @@
 [![Paper: arXiv number to be added](https://img.shields.io/badge/paper-arXiv%20number%20to%20be%20added-5A6270.svg)](#citation)
 
 Primordial black holes (PBHs) that evaporate around or after recombination change the ionisation history of the Universe and the cosmic microwave background (CMB). If a dark sector exists, the PBHs also emit its light particles. This repository contains the code, the limit tables, the MCMC chains of 14 of the 20 points and the plotting scripts for the *Planck* 2018 limits on such PBHs, for two cases:
+<p align="center">
+  <img src="docs/images/pipeline.png" width="900" alt="Pipeline in six steps: BlackHawk emission, evaporation and decays, DarkHistory energy deposition, CLASS recombination and CMB spectra, fast plik-lite limits calibrated with Cobaya MCMC runs, and the final 95% limits">
+</p>
+
 
 - **Massless dark species** (scalars, fermions or vectors) that interact only through gravity.
 - **A dark photon** *A′* that decays to e⁺e⁻ long after its emission.
